@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Convite</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1a0f2e;
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.18);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --accent:#8b5cf6;
+      --accent2:#22d3ee;
+      --ok:#22c55e;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(139,92,246,.35), transparent 55%),
+        radial-gradient(900px 500px at 90% 20%, rgba(34,211,238,.28), transparent 55%),
+        radial-gradient(900px 500px at 60% 95%, rgba(34,197,94,.18), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+    }
+
+    /* estrelas / partículas */
+    .stars{
+      position:fixed; inset:0; pointer-events:none; opacity:.65;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.8), transparent 55%),
+        radial-gradient(2px 2px at 200px 160px, rgba(255,255,255,.6), transparent 55%),
+        radial-gradient(1px 1px at 80px 210px, rgba(255,255,255,.6), transparent 55%),
+        radial-gradient(1px 1px at 260px 60px, rgba(255,255,255,.7), transparent 55%),
+        radial-gradient(2px 2px at 320px 240px, rgba(255,255,255,.5), transparent 55%);
+      background-size: 360px 260px;
+      animation: drift 18s linear infinite;
+      filter: blur(.2px);
+    }
+    @keyframes drift{ from{transform:translateY(0)} to{transform:translateY(-260px)} }
+
+    .wrap{
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 16px 70px;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+    }
+
+    .hero{
+      position:relative;
+      padding: 34px 22px 26px;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      border:1px solid var(--stroke);
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(0,0,0,.12);
+      font-size:13px;
+      color: var(--muted);
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px rgba(139,92,246,.12);
+    }
+
+    h1{
+      margin:16px 0 10px;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height:1.1;
+      letter-spacing:-.02em;
+    }
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height:1.5;
+      max-width: 62ch;
+    }
+
+    .glow{
+      position:absolute;
+      inset:-40px -20px auto -20px;
+      height:220px;
+      background:
+        radial-gradient(closest-side at 20% 50%, rgba(139,92,246,.35), transparent 70%),
+        radial-gradient(closest-side at 70% 30%, rgba(34,211,238,.28), transparent 70%);
+      filter: blur(10px);
+      opacity:.8;
+      pointer-events:none;
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(12px)} }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 18px 16px 20px;
+    }
+    @media (min-width: 760px){
+      .grid{ grid-template-columns: 1.1fr .9fr; padding: 18px 18px 22px; }
+    }
+
+    .panel{
+      padding: 16px 16px;
+      border:1px solid var(--stroke);
+      border-radius: 18px;
+      background: rgba(0,0,0,.10);
+      transform: translateY(8px);
+      opacity:0;
+      transition: .7s ease;
+    }
+    .panel.show{ transform: translateY(0); opacity:1; }
+
+    .row{
+      display:flex; gap:12px; align-items:flex-start;
+      padding: 10px 0;
+      border-bottom:1px dashed rgba(255,255,255,.14);
+    }
+    .row:last-child{ border-bottom:none; padding-bottom:0; }
+    .ico{
+      width:40px;height:40px;border-radius:14px;
+      display:grid;place-items:center;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      flex:0 0 auto;
+    }
+    .label{ font-weight:700; margin:0; }
+    .value{ margin:4px 0 0; color: var(--muted); }
+
+    .actions{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 14px;
+    }
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.18);
+      transition: .2s ease;
+      text-decoration:none;
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.14); }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      box-shadow: 0 10px 25px rgba(139,92,246,.25);
+    }
+    .btn.ok{ background: linear-gradient(135deg, var(--ok), #16a34a); border:none; }
+    .small{ font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+    /* tela de “abrir convite” */
+    .gate{
+      position:fixed; inset:0;
+      display:grid; place-items:center;
+      background: radial-gradient(900px 520px at 30% 30%, rgba(139,92,246,.30), transparent 60%),
+                  radial-gradient(760px 500px at 70% 50%, rgba(34,211,238,.22), transparent 60%),
+                  linear-gradient(160deg, rgba(11,16,32,.96), rgba(26,15,46,.96));
+      z-index: 20;
+      padding: 18px;
+    }
+    .gate .box{
+      width:min(520px, 100%);
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: var(--shadow);
+      text-align:center;
+      transform: translateY(10px);
+      animation: pop .9s ease forwards;
+    }
+    @keyframes pop{ to{transform:translateY(0)} }
+
+    .pulse{
+      width:74px;height:74px;border-radius: 22px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display:grid;place-items:center;
+      position:relative;
+    }
+    .pulse:after{
+      content:"";
+      position:absolute; inset:-10px;
+      border-radius: 28px;
+      border:1px solid rgba(255,255,255,.35);
+      animation: ring 1.6s ease-out infinite;
+      opacity:.0;
+    }
+    @keyframes ring{
+      0%{ transform:scale(.9); opacity:.0; }
+      25%{ opacity:.65; }
+      100%{ transform:scale(1.22); opacity:0; }
+    }
+
+    .sep{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+      margin: 14px 0;
+    }
+
+    .count{
+      display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .pill{
+      min-width: 82px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.14);
+      border:1px solid rgba(255,255,255,.16);
+    }
+    .pill b{ display:block; font-size: 18px; }
+    .pill span{ color: var(--muted); font-size: 12px; }
+
+    footer{
+      margin-top: 14px;
+      text-align:center;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+
+  <!-- TELA DE ABERTURA -->
+  <div class="gate" id="gate">
+    <div class="box">
+      <div class="pulse">🎉</div>
+      <div class="badge"><span class="dot"></span> Convite digital</div>
+      <h1 style="margin-top:12px;">Você está convidado!</h1>
+      <p class="sub" style="margin:0 auto;">
+        Toque no botão abaixo para abrir o convite animado ✨
+      </p>
+      <div class="sep"></div>
+      <button class="btn primary" id="openBtn">Abrir convite</button>
+      <p class="small">Dica: funciona melhor em tela cheia no celular.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <section class="hero">
+        <div class="glow"></div>
+        <div class="badge"><span class="dot"></span> SAVE THE DATE</div>
+        <h1>Aniversário do Anderson</h1>
+        <p class="sub">
+          Vem comemorar com a gente! Uma noite leve, comida boa e risadas.
+          (Troque esse texto pelo seu.)
+        </p>
+      </section>
+
+      <section class="grid">
+        <div class="panel" data-reveal>
+          <div class="row">
+            <div class="ico">📅</div>
+            <div>
+              <p class="label">Data</p>
+              <p class="value" id="dateText">Sábado, 10 de Fevereiro • 19:00</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ico">📍</div>
+            <div>
+              <p class="label">Local</p>
+              <p class="value" id="placeText">Salão de Festas — Rua Exemplo, 123 — Itapeva/SP</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ico">👕</div>
+            <div>
+              <p class="label">Traje</p>
+              <p class="value">Esporte fino (ou “à vontade”)</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <!-- WhatsApp RSVP -->
+            <a class="btn ok" id="rsvpBtn" href="#" target="_blank" rel="noreferrer">✅ Confirmar presença</a>
+
+            <!-- Google Maps -->
+            <a class="btn" id="mapsBtn" href="#" target="_blank" rel="noreferrer">🗺️ Abrir no Maps</a>
+
+            <!-- Adicionar no calendário (gera link simples) -->
+            <a class="btn" id="calBtn" href="#" target="_blank" rel="noreferrer">🗓️ Adicionar ao calendário</a>
+          </div>
+
+          <p class="small">
+            Observação: confirme até <b>05/02</b>. (troque)
+          </p>
+        </div>
+
+        <div class="panel" data-reveal>
+          <p class="label" style="margin:0 0 6px;">Contagem regressiva</p>
+          <p class="value" style="margin:0 0 12px;">Faltam:</p>
+
+          <div class="count" id="count">
+            <div class="pill"><b id="d">—</b><span>dias</span></div>
+            <div class="pill"><b id="h">—</b><span>horas</span></div>
+            <div class="pill"><b id="m">—</b><span>min</span></div>
+            <div class="pill"><b id="s">—</b><span>seg</span></div>
+          </div>
+
+          <div class="sep"></div>
+
+          <p class="label" style="margin:0 0 6px;">Detalhes rápidos</p>
+          <p class="value" style="margin:0;">
+            • Terá comida e bebida<br/>
+            • Pode levar 1 acompanhante (opcional)<br/>
+            • Crianças: sim/não (troque)
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <footer>Feito com ❤️ — convite em mini-site</footer>
+  </div>
+
+  <script>
+    // ========= CONFIG (troque aqui) =========
+    const EVENT = {
+      title: "Aniversário do Anderson",
+      // Data/hora do evento (horário local)
+      start: new Date("2026-02-10T19:00:00-03:00"),
+      end:   new Date("2026-02-10T23:30:00-03:00"),
+      place: "Salão de Festas — Rua Exemplo, 123 — Itapeva/SP",
+      maps:  "https://www.google.com/maps/search/?api=1&query=Rua%20Exemplo%20123%20Itapeva%20SP",
+      whatsappPhone: "55SEUNUMEROAQUI", // ex: 5511999999999
+      rsvpMessage:
+        "Olá! Estou confirmando presença no Aniversário. Meu nome é: ___ . Vou com ___ acompanhante(s)."
+    };
+
+    // ========= Gate (abrir convite) =========
+    const gate = document.getElementById("gate");
+    document.getElementById("openBtn").addEventListener("click", () => {
+      gate.style.opacity = "0";
+      gate.style.transition = "opacity .5s ease";
+      setTimeout(() => gate.style.display = "none", 520);
+      // tentativa de tela cheia (nem sempre permitido)
+      document.documentElement.requestFullscreen?.().catch(()=>{});
+    });
+
+    // ========= Preenche textos/links =========
+    document.getElementById("placeText").textContent = EVENT.place;
+
+    // WhatsApp
+    const wa = `https://wa.me/${EVENT.whatsappPhone}?text=${encodeURIComponent(EVENT.rsvpMessage)}`;
+    const rsvpBtn = document.getElementById("rsvpBtn");
+    rsvpBtn.href = wa;
+
+    // Maps
+    document.getElementById("mapsBtn").href = EVENT.maps;
+
+    // Google Calendar link (simples)
+    const toGCalDate = (d) => {
+      // formato: YYYYMMDDTHHMMSSZ — vamos converter para UTC
+      const pad = (n) => String(n).padStart(2,"0");
+      const utc = new Date(d.getTime() - d.getTimezoneOffset()*60000);
+      return `${utc.getUTCFullYear()}${pad(utc.getUTCMonth()+1)}${pad(utc.getUTCDate())}T${pad(utc.getUTCHours())}${pad(utc.getUTCMinutes())}00Z`;
+    };
+    const gcal =
+      "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      `&text=${encodeURIComponent(EVENT.title)}` +
+      `&dates=${toGCalDate(EVENT.start)}/${toGCalDate(EVENT.end)}` +
+      `&location=${encodeURIComponent(EVENT.place)}` +
+      `&details=${encodeURIComponent("Convite digital. Confirme presença no WhatsApp.")}`;
+    document.getElementById("calBtn").href = gcal;
+
+    // ========= Contagem regressiva =========
+    const $d = document.getElementById("d");
+    const $h = document.getElementById("h");
+    const $m = document.getElementById("m");
+    const $s = document.getElementById("s");
+
+    function tick(){
+      const now = new Date();
+      let diff = EVENT.start - now;
+      if(diff < 0) diff = 0;
+
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hrs  = Math.floor((diff / (1000*60*60)) % 24);
+      const min  = Math.floor((diff / (1000*60)) % 60);
+      const sec  = Math.floor((diff / 1000) % 60);
+
+      $d.textContent = days;
+      $h.textContent = hrs;
+      $m.textContent = min;
+      $s.textContent = sec;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // ========= Animações ao rolar =========
+    const panels = document.querySelectorAll("[data-reveal]");
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e => {
+        if(e.isIntersecting) e.target.classList.add("show");
+      });
+    }, { threshold: .15 });
+
+    panels.forEach(p => io.observe(p));
+  </script>
+</body>
+</html>
